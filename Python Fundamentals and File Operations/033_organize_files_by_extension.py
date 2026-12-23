@@ -32,12 +32,13 @@ def organize_files(folder_path):
                 os.path.join(target_directory, filename)
             )
 
-# Prompt the user for the folder path
-folder_path = input("Enter folder path: ")
+if __name__ == "__main__":
+    # Prompt the user for the folder path
+    folder_path = input("Enter folder path: ")
 
-# Check if the folder exists before organizing files
-if os.path.exists(folder_path) and os.path.isdir(folder_path):
-    organize_files(folder_path)
-    print(f"Files in '{folder_path}' have been organized.")
-else:
-    print(f"The folder '{folder_path}' does not exist.")
+    # Check if the folder exists before organizing files
+    if os.path.exists(folder_path) and os.path.isdir(folder_path):
+        organize_files(folder_path)
+        print(f"Files in '{folder_path}' have been organized.")
+    else:
+        print(f"The folder '{folder_path}' does not exist.")

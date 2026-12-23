@@ -1,7 +1,7 @@
 # Script: 010_python_app_dockerfile
 
-# Use the official Python 3.9 slim image as the base image
-FROM python:3.9-slim
+# Use the official Python 3.12 slim image as the base image
+FROM python:3.12-slim
 
 # Set the working directory inside the container
 WORKDIR /app

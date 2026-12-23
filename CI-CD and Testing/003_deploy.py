@@ -17,5 +17,6 @@ def deploy(environment):
     else:
         print(f'Invalid environment: {environment}')
 
-# Example usage: Deploying to 'staging'
-deploy('staging')
+if __name__ == "__main__":
+    # Example usage: Deploying to 'staging'
+    deploy('staging')

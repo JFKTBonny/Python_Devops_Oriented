@@ -1,17 +1,14 @@
 # Script: 007_update_ansible_config.py
 
-import os
+import shutil
 
 def backup_file(file_path):
     """
     Creates a backup of the given file by appending '.bak' to its name.
     """
-    try:
-        backup_path = file_path + '.bak'
-        os.system(f'cp {file_path} {backup_path}')
-        print(f"Backup created: {backup_path}")
-    except Exception as e:
-        print(f"Failed to create backup for {file_path}: {e}")
+    backup_path = file_path + '.bak'
+    shutil.copy2(file_path, backup_path)  # Raises on failure, which stops the update
+    print(f"Backup created: {backup_path}")
 
 def update_ansible_config(file_path, new_settings):
     """
@@ -54,7 +51,7 @@ if __name__ == "__main__":
     ansible_config_file = '/etc/ansible/ansible.cfg'  # Replace with the path to your Ansible config file
     new_settings = {
         'forks': '100',
-        'host_key_checking': 'False',
+        'host_key_checking': 'True',
         'remote_user': 'myuser',
     }
     update_ansible_config(ansible_config_file, new_settings)

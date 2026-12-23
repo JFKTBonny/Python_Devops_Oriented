@@ -31,7 +31,7 @@ def perform_cleanup():
     try:
         logging.info("Performing disk cleanup...")
         # Example cleanup action (replace with actual cleanup commands)
-        subprocess.run("echo 'Performing cleanup actions...'", shell=True, check=True)
+        subprocess.run(["echo", "Performing cleanup actions..."], check=True)
     except subprocess.CalledProcessError as e:
         logging.error(f"Cleanup command failed: {e}")
     except Exception as e:

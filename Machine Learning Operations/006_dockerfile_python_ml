@@ -1,6 +1,6 @@
 # Script: 006_dockerfile_python_ml
 
-FROM python:3.8-slim
+FROM python:3.12-slim
 
 # Install necessary Python packages
 RUN pip install numpy pandas scikit-learn joblib

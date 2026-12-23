@@ -3,9 +3,10 @@
 
 import subprocess
 
-# Run a shell command and capture its output
-# The command 'ls -l' lists files and directories in the current directory in long format
-result = subprocess.run(['ls', '-l'], capture_output=True, text=True)
+if __name__ == "__main__":
+    # Run a shell command and capture its output
+    # The command 'ls -l' lists files and directories in the current directory in long format
+    result = subprocess.run(['ls', '-l'], capture_output=True, text=True)
 
-# Print the captured output
-print("Output:", result.stdout)
+    # Print the captured output
+    print("Output:", result.stdout)

@@ -19,8 +19,9 @@ def ping_servers(servers):
         except Exception as e:
             print(f"Error pinging {server}: {e}")
 
-# List of servers to ping
-servers = ["8.8.8.8", "8.8.4.4", "192.168.1.1"]
+if __name__ == "__main__":
+    # List of servers to ping
+    servers = ["8.8.8.8", "8.8.4.4", "192.168.1.1"]
 
-# Ping the servers
-ping_servers(servers)
+    # Ping the servers
+    ping_servers(servers)

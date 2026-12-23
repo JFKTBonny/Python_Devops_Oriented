@@ -9,11 +9,12 @@ def check_security_headers(url):
     missing = [h for h in required if h not in headers]  # Identify missing headers
     return not missing, missing  # Return True if all headers are present, along with any missing headers
 
-# URL to check for security headers
-url = "https://example.com"
+if __name__ == "__main__":
+    # URL to check for security headers
+    url = "https://example.com"
 
-# Check for compliance with the required headers
-compliant, missing = check_security_headers(url)
+    # Check for compliance with the required headers
+    compliant, missing = check_security_headers(url)
 
-# Output the result, including any missing headers
-print(f"Missing headers: {missing}" if not compliant else "All security headers are present.")
+    # Output the result, including any missing headers
+    print(f"Missing headers: {missing}" if not compliant else "All security headers are present.")

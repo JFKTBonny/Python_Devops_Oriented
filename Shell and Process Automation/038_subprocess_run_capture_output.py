@@ -3,8 +3,9 @@
 
 import subprocess
 
-# Run the shell command 'ls -l' and capture the output
-completed = subprocess.run(["ls", "-l"], capture_output=True, text=True)
+if __name__ == "__main__":
+    # Run the shell command 'ls -l' and capture the output
+    completed = subprocess.run(["ls", "-l"], capture_output=True, text=True)
 
-# Print the captured output from the command
-print("Output:", completed.stdout)
+    # Print the captured output from the command
+    print("Output:", completed.stdout)

@@ -2,12 +2,13 @@
 
 import yaml
 
-# Define the configuration data
-data = {
-    'application_port': 8080,
-    'service_enabled': True
-}
+if __name__ == "__main__":
+    # Define the configuration data
+    data = {
+        'application_port': 8080,
+        'service_enabled': True
+    }
 
-# Write the data to a Hiera YAML configuration file
-with open('/etc/puppetlabs/code/environments/production/hieradata/dynamic_config.yaml', 'w') as file:
-    yaml.dump(data, file)
+    # Write the data to a Hiera YAML configuration file
+    with open('/etc/puppetlabs/code/environments/production/hieradata/dynamic_config.yaml', 'w') as file:
+        yaml.dump(data, file)

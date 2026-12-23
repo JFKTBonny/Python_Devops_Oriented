@@ -3,11 +3,12 @@
 # Importing the requests module to make HTTP requests
 import requests
 
-# Defining the query parameters for the API request
-params = {'page': 2, 'limit': 20}
+if __name__ == "__main__":
+    # Defining the query parameters for the API request
+    params = {'page': 2, 'limit': 20}
 
-# Sending a GET request to the API with the specified URL and parameters
-response = requests.get('https://api.example.com/users/123', params=params)
+    # Sending a GET request to the API with the specified URL and parameters
+    response = requests.get('https://api.example.com/users/123', params=params)
 
-# Parsing the response JSON content into a Python dictionary
-user_data = response.json()
+    # Parsing the response JSON content into a Python dictionary
+    user_data = response.json()

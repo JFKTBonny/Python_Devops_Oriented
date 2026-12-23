@@ -13,11 +13,13 @@ STANDARD LIBRARY
 
 argparse       Builds command-line interfaces and parses command-line options.
 asyncio        Provides asynchronous programming primitives and event loops.
+base64         Encodes and decodes Base64 data.
 csv            Reads and writes comma-separated value files.
 datetime       Creates, parses, and performs calculations with dates and times.
 email          Builds email messages and MIME message content.
 getpass        Reads sensitive input, such as passwords, without echoing it.
 hashlib        Computes cryptographic hashes and message digests.
+importlib      Imports modules by name and reads installed-package metadata.
 io             Provides in-memory streams and file-like objects.
 json           Encodes and decodes JSON data.
 logging        Emits configurable application logs.
@@ -26,8 +28,10 @@ multiprocessing Runs work in separate processes and provides process coordinatio
 os             Interacts with operating-system features and environment variables.
 pathlib        Represents and manipulates filesystem paths.
 platform       Reports information about the operating system and runtime.
+pwd            Looks up Unix user accounts.
 random         Generates pseudo-random values.
 re             Searches, validates, splits, and replaces text with regular expressions.
+shlex          Splits and quotes shell-style command strings.
 shutil         Copies, moves, and removes files and directories.
 smtplib        Sends email through SMTP servers.
 string         Provides string constants and common text helpers.
@@ -36,6 +40,7 @@ sys            Exposes interpreter and process information.
 time           Reads clocks and adds delays or time-based measurements.
 unittest       Provides the standard testing framework and mock utilities.
 urllib         Makes HTTP requests and works with URLs and URL errors.
+uuid           Generates unique identifiers.
 xml            Parses and generates XML documents.
 zipfile        Reads and writes ZIP archives.
 
@@ -72,8 +77,8 @@ Click                                         Builds command-line interfaces.
 Cryptography                                  Provides encryption and other
                                                cryptographic primitives.
 
-Dash, dash_core_components,                   Builds interactive dashboards
-dash_html_components                          and web interfaces for data apps.
+Dash                                          Builds interactive dashboards
+                                               and web interfaces for data apps.
 
 etcd3                                         Connects to etcd key-value
                                                configuration stores.
@@ -145,10 +150,7 @@ psutil                                        Reads process, CPU, memory, and
 Pydantic                                      Validates and parses data using
                                                Python type annotations.
 
-PyHelm                                        Manages Helm charts and releases
-                                               from Python.
-
-PyPDF2                                        Reads and manipulates PDF files.
+pypdf                                         Reads and manipulates PDF files.
 
 PyYAML (yaml)                                 Reads and writes YAML data.
 
@@ -171,9 +173,6 @@ scikit-learn (sklearn)                        Provides machine-learning
 Schedule                                      Runs Python jobs on a schedule.
 
 Selenium                                      Automates browsers for web tests.
-
-setuptools (pkg_resources)                   Provides package metadata and
-                                               installed-package utilities.
 
 Streamlit                                     Builds interactive Python data
                                                applications.

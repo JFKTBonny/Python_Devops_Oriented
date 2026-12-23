@@ -33,10 +33,11 @@ def add_comment_to_issue(issue_key, comment_text):
     # Add the comment to the issue
     jira.add_comment(issue, comment_text)
 
-# Usage: Add a comment to a specific Jira issue
-issue_key = 'PROJECT-123'  # Replace with the actual issue key
-comment_text = "CI/CD Pipeline: Success"
-add_comment_to_issue(issue_key, comment_text)
+if __name__ == "__main__":
+    # Usage: Add a comment to a specific Jira issue
+    issue_key = 'PROJECT-123'  # Replace with the actual issue key
+    comment_text = "CI/CD Pipeline: Success"
+    add_comment_to_issue(issue_key, comment_text)
 
-# Print confirmation message
-print(f"Comment added to issue {issue_key} successfully.")
+    # Print confirmation message
+    print(f"Comment added to issue {issue_key} successfully.")

@@ -8,7 +8,7 @@ def stop_docker_compose():
     """
     print("Stopping Docker Compose...")
     try:
-        subprocess.run(["docker-compose", "down"], check=True)  # Stop and clean up Docker Compose
+        subprocess.run(["docker", "compose", "down"], check=True)  # Stop and clean up Docker Compose
         print("Docker Compose stopped successfully.")
     except subprocess.CalledProcessError as e:
         print(f"Error stopping Docker Compose: {e}")

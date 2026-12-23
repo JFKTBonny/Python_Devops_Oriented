@@ -16,7 +16,7 @@ def preprocess(data_path, output_path):
     
     # Example preprocessing: Remove duplicates and handle missing values
     data = data.drop_duplicates()  # Remove duplicate rows
-    data = data.fillna(method='ffill')  # Fill missing values with forward fill (or adjust as needed)
+    data = data.ffill()  # Fill missing values with forward fill (or adjust as needed)
     
     # Save the preprocessed data
     data.to_csv(output_path, index=False)

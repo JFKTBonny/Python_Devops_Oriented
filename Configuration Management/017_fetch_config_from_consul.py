@@ -1,5 +1,7 @@
 # Script: 017_fetch_config_from_consul.py
 
+import base64
+
 import requests
 
 # Function to fetch configuration from Consul for a specific service
@@ -8,11 +10,12 @@ def fetch_config_from_consul(service_name):
     response = requests.get(consul_url)  # Send GET request to Consul
     if response.status_code == 200:
         config = response.json()[0]['Value']  # Extract the configuration value from the response
-        return config
+        return base64.b64decode(config).decode()  # Consul returns values base64-encoded
     else:
         raise Exception("Failed to fetch configuration")  # Raise an exception if the request fails
 
-# Fetch configuration for a specific service
-service_config = fetch_config_from_consul("my_microservice")
+if __name__ == "__main__":
+    # Fetch configuration for a specific service
+    service_config = fetch_config_from_consul("my_microservice")
 
-# Process and apply the service_config as needed
+    # Process and apply the service_config as needed

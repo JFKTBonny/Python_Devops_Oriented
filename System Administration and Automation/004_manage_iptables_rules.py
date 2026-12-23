@@ -1,14 +1,15 @@
 # Script: 004_manage_iptables_rules.py
 
+import shlex
 import subprocess
 
 def run_command(command):
     """
-    Executes a shell command and returns the output.
+    Executes a command given as a list of arguments and returns the output.
     Handles exceptions and returns stderr if an error occurs.
     """
     try:
-        result = subprocess.run(command, shell=True, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         return result.stdout
     except subprocess.CalledProcessError as e:
         return e.stderr
@@ -18,21 +19,21 @@ def list_rules(table='filter'):
     Lists all rules in the specified iptables table.
     """
     print(f"Listing {table} table rules...")
-    return run_command(f"sudo iptables -t {table} -L -v")
+    return run_command(["sudo", "iptables", "-t", table, "-L", "-v"])
 
 def add_rule(rule, table='filter'):
     """
     Adds a rule to the specified iptables table.
     """
     print(f"Adding rule to {table} table: {rule}")
-    return run_command(f"sudo iptables -t {table} {rule}")
+    return run_command(["sudo", "iptables", "-t", table, *shlex.split(rule)])
 
 def delete_rule(rule, table='filter'):
     """
     Deletes a rule from the specified iptables table.
     """
     print(f"Deleting rule from {table} table: {rule}")
-    return run_command(f"sudo iptables -t {table} {rule}")
+    return run_command(["sudo", "iptables", "-t", table, *shlex.split(rule)])
 
 if __name__ == "__main__":
     try:

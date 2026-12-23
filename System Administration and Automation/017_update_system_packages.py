@@ -5,11 +5,11 @@ import subprocess
 def run_command(command):
     """
     Executes a system command and returns the output.
-    :param command: Command to execute as a string.
+    :param command: Command to execute as a list of arguments.
     :return: Command output as a string, or None if the command fails.
     """
     try:
-        result = subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        result = subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         return result.stdout
     except subprocess.CalledProcessError as e:
         print(f"Error executing '{command}': {e.stderr.strip()}")
@@ -20,8 +20,8 @@ def update_system_packages():
     Updates and upgrades system packages using apt-get.
     """
     print("Updating system packages...")
-    update_command = "sudo apt-get update"
-    upgrade_command = "sudo apt-get upgrade -y"
+    update_command = ["sudo", "apt-get", "update"]
+    upgrade_command = ["sudo", "apt-get", "upgrade", "-y"]
 
     # Run update command
     update_output = run_command(update_command)

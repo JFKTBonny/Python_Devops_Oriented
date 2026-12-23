@@ -1,8 +1,7 @@
 # Script: 019_dash_sample_dashboard.py
 
 import dash
-import dash_core_components as dcc
-import dash_html_components as html
+from dash import dcc, html
 import plotly.express as px
 import pandas as pd
 
@@ -24,4 +23,4 @@ app.layout = html.Div([
 
 # Run app
 if __name__ == '__main__':
-    app.run_server(debug=True)  # Run the Dash app in debug mode
+    app.run(debug=True)  # Run the Dash app in debug mode

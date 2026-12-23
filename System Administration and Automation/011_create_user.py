@@ -14,10 +14,10 @@ def create_user(username):
     except subprocess.CalledProcessError:
         # User does not exist, proceed to create
         try:
-            subprocess.run(['sudo', 'useradd', '-m', username], check=True)
+            subprocess.run(['sudo', 'useradd', '-m', username], check=True, stderr=subprocess.PIPE, text=True)
             print(f"User '{username}' created successfully.")
         except subprocess.CalledProcessError as e:
-            print(f"Failed to create user '{username}': {e.stderr.decode().strip()}")
+            print(f"Failed to create user '{username}': {e.stderr.strip()}")
         except PermissionError:
             print("Permission denied. Run this script with elevated privileges.")
         except Exception as e:

@@ -1,5 +1,7 @@
 # Script: 024_setup_cloudfront.py
 
+import uuid
+
 import boto3
 
 def setup_cloudfront(bucket_name):
@@ -15,21 +17,29 @@ def setup_cloudfront(bucket_name):
         # Create a CloudFront distribution for the specified S3 bucket
         response = cloudfront.create_distribution(
             DistributionConfig={
-                'CallerReference': 'unique-id',  # Unique reference to ensure idempotency
-                'Origins': [
-                    {
-                        'Id': 'S3-' + bucket_name,  # Unique ID for the S3 origin
-                        'DomainName': f"{bucket_name}.s3.amazonaws.com",  # S3 bucket domain name
-                        'S3OriginConfig': {'OriginAccessIdentity': ''}  # S3 origin access identity (empty for public)
-                    }
-                ],
+                'CallerReference': str(uuid.uuid4()),  # Must differ for every new distribution
+                'Comment': f"Distribution for {bucket_name}",
+                'Origins': {
+                    'Quantity': 1,
+                    'Items': [
+                        {
+                            'Id': 'S3-' + bucket_name,  # Unique ID for the S3 origin
+                            'DomainName': f"{bucket_name}.s3.amazonaws.com",  # S3 bucket domain name
+                            'S3OriginConfig': {'OriginAccessIdentity': ''}  # S3 origin access identity (empty for public)
+                        }
+                    ]
+                },
                 'DefaultCacheBehavior': {
                     'TargetOriginId': 'S3-' + bucket_name,  # Origin ID for the default cache behavior
                     'ViewerProtocolPolicy': 'redirect-to-https',  # Force redirect to HTTPS
-                    'AllowedMethods': ['GET', 'HEAD'],  # Allowed HTTP methods
-                    'CachedMethods': ['GET', 'HEAD'],  # Methods to be cached
+                    'AllowedMethods': {
+                        'Quantity': 2,
+                        'Items': ['GET', 'HEAD'],
+                        'CachedMethods': {'Quantity': 2, 'Items': ['GET', 'HEAD']}
+                    },
                     'ForwardedValues': {
                         'QueryString': False,  # Do not forward query strings
+                        'Cookies': {'Forward': 'none'}  # Do not forward cookies
                     },
                     'MinTTL': 0  # Minimum time-to-live (TTL) for cache (no caching initially)
                 },

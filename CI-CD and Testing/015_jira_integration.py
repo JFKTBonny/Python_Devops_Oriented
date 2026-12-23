@@ -32,6 +32,7 @@ def transition_issue_to_deployed(issue_key):
     # Transition the issue to 'Deployed' status
     jira.transition_issue(issue, 'Deployed')
     
-# Usage: Transition an issue to 'Deployed' status
-issue_key = 'PROJECT-123'  # Replace with the actual issue key
-transition_issue_to_deployed(issue_key)
+if __name__ == "__main__":
+    # Usage: Transition an issue to 'Deployed' status
+    issue_key = 'PROJECT-123'  # Replace with the actual issue key
+    transition_issue_to_deployed(issue_key)

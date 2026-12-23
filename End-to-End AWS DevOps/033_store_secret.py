@@ -1,11 +1,14 @@
 # Script: 033_store_secret.py
 
+import getpass
+import json
+
 import boto3
 
 def store_secret(secret_name, secret_value):
     client = boto3.client('secretsmanager')
     try:
-        response = client.create_secret(
+        client.create_secret(
             Name=secret_name,
             SecretString=secret_value
         )
@@ -16,4 +19,7 @@ def store_secret(secret_name, secret_value):
         print(f"Error storing secret: {e}")
 
 if __name__ == "__main__":
-    store_secret("MyDatabasePassword", '{"username": "admin", "password": "mypassword"}')
+    store_secret("MyDatabasePassword", json.dumps({
+        "username": "dbadmin",
+        "password": getpass.getpass("Database password: ")
+    }))

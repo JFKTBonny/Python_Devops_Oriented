@@ -15,11 +15,11 @@ def create_certificate(domain_name):
         print(f"Error creating certificate: {e}")
         return None
 
-def associate_certificate(certificate_arn, load_balancer_arn, listener_port=443):
+def associate_certificate(certificate_arn, listener_arn, listener_port=443):
     elb_client = boto3.client('elbv2')
     try:
         response = elb_client.modify_listener(
-            ListenerArn=load_balancer_arn,
+            ListenerArn=listener_arn,
             Port=listener_port,
             Protocol='HTTPS',
             Certificates=[{'CertificateArn': certificate_arn}]
@@ -32,4 +32,4 @@ if __name__ == "__main__":
     domain = "example.com"
     cert_arn = create_certificate(domain)
     if cert_arn:
-        associate_certificate(cert_arn, "your-load-balancer-arn")
+        associate_certificate(cert_arn, "your-listener-arn")

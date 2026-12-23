@@ -1,5 +1,7 @@
 # Script: 020_create_cloudfront_distribution.py
 
+import uuid
+
 import boto3
 
 def create_cloudfront_distribution(bucket_name):
@@ -15,19 +17,26 @@ def create_cloudfront_distribution(bucket_name):
         # Create the CloudFront distribution
         response = cloudfront.create_distribution(
             DistributionConfig={
-                'CallerReference': 'unique-id',  # Unique reference for the distribution request
-                'Origins': [
-                    {
-                        'Id': 'S3-' + bucket_name,  # The ID for the S3 origin
-                        'DomainName': f"{bucket_name}.s3.amazonaws.com",  # S3 bucket domain name
-                        'S3OriginConfig': {'OriginAccessIdentity': ''}  # Config for S3 access identity
-                    }
-                ],
+                'CallerReference': str(uuid.uuid4()),  # Must differ for every new distribution
+                'Comment': f"Distribution for {bucket_name}",
+                'Origins': {
+                    'Quantity': 1,
+                    'Items': [
+                        {
+                            'Id': 'S3-' + bucket_name,  # The ID for the S3 origin
+                            'DomainName': f"{bucket_name}.s3.amazonaws.com",  # S3 bucket domain name
+                            'S3OriginConfig': {'OriginAccessIdentity': ''}  # Config for S3 access identity
+                        }
+                    ]
+                },
                 'DefaultCacheBehavior': {
                     'TargetOriginId': 'S3-' + bucket_name,  # The ID of the origin to be used for caching
                     'ViewerProtocolPolicy': 'redirect-to-https',  # Enforce HTTPS for viewers
-                    'AllowedMethods': ['GET', 'HEAD'],  # Allowed HTTP methods
-                    'CachedMethods': ['GET', 'HEAD'],  # Cached HTTP methods
+                    'AllowedMethods': {
+                        'Quantity': 2,
+                        'Items': ['GET', 'HEAD'],
+                        'CachedMethods': {'Quantity': 2, 'Items': ['GET', 'HEAD']}
+                    },
                     'ForwardedValues': {
                         'QueryString': False,  # Do not forward query strings
                         'Cookies': {'Forward': 'none'}  # Do not forward cookies

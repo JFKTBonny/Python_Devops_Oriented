@@ -1,5 +1,7 @@
 # Script: 021_invalidate_cache.py
 
+import uuid
+
 import boto3
 
 def invalidate_cache(distribution_id, paths=["/*"]):
@@ -18,7 +20,7 @@ def invalidate_cache(distribution_id, paths=["/*"]):
             DistributionId=distribution_id,  # CloudFront distribution ID
             InvalidationBatch={
                 'Paths': {'Quantity': len(paths), 'Items': paths},  # List of paths to invalidate
-                'CallerReference': 'unique-id-cache-invalidation'  # Unique reference for the invalidation request
+                'CallerReference': str(uuid.uuid4())  # Unique reference for the invalidation request
             }
         )
         # Output the invalidation ID

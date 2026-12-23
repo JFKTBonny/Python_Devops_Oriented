@@ -1,43 +1,41 @@
 # Script: 009_mlflow_logging_example.py
 
 import mlflow
+import mlflow.sklearn
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, log_loss
+from sklearn.model_selection import train_test_split
 
-# Set or create an experiment in MLflow
-mlflow.set_experiment('my_experiment')
-
-def train_model(data, num_trees, max_depth):
+def train_and_log(num_trees, max_depth):
     """
-    Dummy function to represent training a model.
-    Replace this with actual training logic.
+    Trains a small model and records its parameters, metrics and files in MLflow.
     """
-    class Model:
-        def __init__(self, accuracy, loss):
-            self.accuracy = accuracy
-            self.loss = loss
+    X, y = load_iris(return_X_y=True)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
 
-    # Example: Return a dummy model with accuracy and loss
-    return Model(accuracy=0.92, loss=0.08)
+    with mlflow.start_run():
+        # Log parameters (key-value pairs)
+        mlflow.log_param('num_trees', num_trees)
+        mlflow.log_param('max_depth', max_depth)
 
-# Example data (replace with your actual dataset)
-data = "example_dataset"
+        model = RandomForestClassifier(n_estimators=num_trees, max_depth=max_depth, random_state=42)
+        model.fit(X_train, y_train)
 
-# Start an MLflow run
-with mlflow.start_run():
-    # Log parameters (key-value pairs)
-    mlflow.log_param('num_trees', 100)
-    mlflow.log_param('max_depth', 5)
+        # Log metrics (key-value pairs)
+        mlflow.log_metric('accuracy', accuracy_score(y_test, model.predict(X_test)))
+        mlflow.log_metric('loss', log_loss(y_test, model.predict_proba(X_test)))
 
-    # Train your model (example)
-    model = train_model(data, num_trees=100, max_depth=5)
+        # Log the model itself
+        # MLflow asks you to approve tree types explicitly; this is safe here
+        # because the model was trained just above, not downloaded
+        mlflow.sklearn.log_model(
+            model,
+            name="my_model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"]
+        )
 
-    # Log metrics (key-value pairs)
-    mlflow.log_metric('accuracy', model.accuracy)
-    mlflow.log_metric('loss', model.loss)
-
-    # Log artifacts (output files)
-    # Replace 'output_model.pkl' with your actual model file
-    with open('output_model.pkl', 'w') as f:
-        f.write('This is a placeholder for the model file.')
-    mlflow.log_artifact('output_model.pkl')
-
-mlflow.sklearn.log_model(model, "my_model")
+if __name__ == "__main__":
+    # Set or create an experiment in MLflow
+    mlflow.set_experiment('my_experiment')
+    train_and_log(num_trees=100, max_depth=5)

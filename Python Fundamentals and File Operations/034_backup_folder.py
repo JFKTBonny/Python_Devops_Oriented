@@ -23,9 +23,10 @@ def backup_folder(src, dst):
         # Handle any exceptions during the backup process
         print(f"An error occurred during backup: {e}")
 
-# Prompt the user for source and destination folder paths
-source_folder = input("Enter source folder path: ")
-backup_folder_path = input("Enter backup folder path: ")
+if __name__ == "__main__":
+    # Prompt the user for source and destination folder paths
+    source_folder = input("Enter source folder path: ")
+    backup_folder_path = input("Enter backup folder path: ")
 
-# Call the function to create the backup
-backup_folder(source_folder, backup_folder_path)
+    # Call the function to create the backup
+    backup_folder(source_folder, backup_folder_path)

@@ -15,5 +15,6 @@ def watch_config_changes(service_name):
     watch_id = etcd.add_watch_prefix_callback(f"config/{service_name}/", callback)
     return watch_id
 
-# Watch for configuration changes in "my_microservice"
-watch_id = watch_config_changes("my_microservice")
+if __name__ == "__main__":
+    # Watch for configuration changes in "my_microservice"
+    watch_id = watch_config_changes("my_microservice")

@@ -1,15 +1,12 @@
 # Script: 002_setup_aws_resources.py
 
-import os
 from python_terraform import Terraform
 
 def setup_aws_resources():
     """
     Sets up AWS resources using Terraform.
     """
-    # Set up environment variables for AWS credentials
-    os.environ['AWS_ACCESS_KEY_ID'] = 'your_access_key'  # Replace with your actual AWS access key
-    os.environ['AWS_SECRET_ACCESS_KEY'] = 'your_secret_key'  # Replace with your actual AWS secret key
+    # Terraform reads AWS credentials from your environment or ~/.aws; never put them in code
 
     # Initialize Terraform in the specified working directory
     tf = Terraform(working_dir="./terraform")

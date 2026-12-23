@@ -40,3 +40,48 @@ from this directory with `docker build -f Dockerfile -t ticket-triage ..`;
 the image installs runtime dependencies and trains the bundled sample model.
 The tiny synthetic dataset is for learning and does not indicate real-world
 model performance.
+
+## Endpoints
+
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /triage` | Predict a ticket's category |
+| `GET /health` | Process is alive |
+| `GET /ready` | Model is loaded; returns 503 otherwise |
+| `GET /metrics` | Prometheus metrics |
+
+## Run on Kubernetes
+
+This needs Docker, [kind](https://kind.sigs.k8s.io/) and `kubectl`. From this
+directory:
+
+```sh
+docker build -f Dockerfile -t ticket-triage:local ..
+kind create cluster --name triage
+kind load docker-image ticket-triage:local --name triage
+kubectl apply -k deploy
+./deploy/smoke_test.sh
+```
+
+The smoke test requests a prediction and checks that Prometheus recorded it.
+To browse the metrics and alerts, run
+`kubectl -n ticket-triage port-forward service/prometheus 9090` and open
+<http://localhost:9090>. Remove everything with
+`kind delete cluster --name triage`.
+
+## Monitoring
+
+`deploy/alerts.yml` covers the service being down, a high error rate, slow
+requests, and low prediction confidence. Test the rules with
+`promtool test rules alerts_test.yml` from `deploy/`. Alerts are only visible in
+Prometheus; sending notifications would need Alertmanager. Confidence is not
+accuracy: measuring real quality needs tickets labelled by people.
+
+## CI
+
+`.github/workflows/ci.yml` checks syntax, runs the tests, builds the image, and
+runs the smoke test on a temporary kind cluster. It does not deploy to a cloud.
+
+## Not done yet
+
+Milestone 3's comparison with a model API, and deployment to a cloud platform.

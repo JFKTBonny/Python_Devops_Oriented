@@ -34,11 +34,12 @@ def add_link_to_issue(issue_key, artifact_url, link_title):
     # Add the link to the issue
     jira.add_simple_link(issue.key, {'url': artifact_url, 'title': link_title})
 
-# Usage: Add a link to a specific Jira issue
-issue_key = 'PROJECT-123'  # Replace with the actual issue key
-artifact_url = "https://your-deployment-artifact-url.com"  # Replace with the actual artifact URL
-link_title = "Deployment Artifact"
-add_link_to_issue(issue_key, artifact_url, link_title)
+if __name__ == "__main__":
+    # Usage: Add a link to a specific Jira issue
+    issue_key = 'PROJECT-123'  # Replace with the actual issue key
+    artifact_url = "https://your-deployment-artifact-url.com"  # Replace with the actual artifact URL
+    link_title = "Deployment Artifact"
+    add_link_to_issue(issue_key, artifact_url, link_title)
 
-# Print confirmation message
-print(f"Link to {link_title} added to issue {issue_key} successfully.")
+    # Print confirmation message
+    print(f"Link to {link_title} added to issue {issue_key} successfully.")

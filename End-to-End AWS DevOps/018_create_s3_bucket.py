@@ -14,10 +14,14 @@ def create_s3_bucket(bucket_name, region="us-east-1"):
 
     try:
         # Create the S3 bucket with the specified name and region
-        s3.create_bucket(
-            Bucket=bucket_name,
-            CreateBucketConfiguration={'LocationConstraint': region}  # Set the region for the bucket
-        )
+        # us-east-1 is the default and is rejected as an explicit LocationConstraint
+        if region == "us-east-1":
+            s3.create_bucket(Bucket=bucket_name)
+        else:
+            s3.create_bucket(
+                Bucket=bucket_name,
+                CreateBucketConfiguration={'LocationConstraint': region}
+            )
         print(f"Bucket {bucket_name} created successfully.")
     except Exception as e:
         print(f"Error creating bucket: {e}")

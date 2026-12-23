@@ -18,56 +18,57 @@ def calculate_capacity_units(expected_read_ops, expected_write_ops):
     write_capacity = max(1, expected_write_ops // 5)  # Example scaling factor for writes
     return read_capacity, write_capacity
 
-# Expected workload (can come from monitoring or predictions)
-expected_read_ops = 500  # Expected read operations per second
-expected_write_ops = 200  # Expected write operations per second
+if __name__ == "__main__":
+    # Expected workload (can come from monitoring or predictions)
+    expected_read_ops = 500  # Expected read operations per second
+    expected_write_ops = 200  # Expected write operations per second
 
-# Calculate capacity units based on workload
-read_capacity, write_capacity = calculate_capacity_units(expected_read_ops, expected_write_ops)
+    # Calculate capacity units based on workload
+    read_capacity, write_capacity = calculate_capacity_units(expected_read_ops, expected_write_ops)
 
-# Initialize DynamoDB resource
-dynamodb = boto3.resource('dynamodb')
+    # Initialize DynamoDB resource
+    dynamodb = boto3.resource('dynamodb')
 
-# Create DynamoDB table with calculated capacity
-try:
-    table = dynamodb.create_table(
-        TableName='MySampleTable',
-        KeySchema=[
-            {'AttributeName': 'username', 'KeyType': 'HASH'},  # Partition key
-            {'AttributeName': 'last_name', 'KeyType': 'RANGE'}  # Sort key
-        ],
-        AttributeDefinitions=[
-            {'AttributeName': 'username', 'AttributeType': 'S'},  # String type
-            {'AttributeName': 'last_name', 'AttributeType': 'S'}
-        ],
-        ProvisionedThroughput={
-            'ReadCapacityUnits': read_capacity,
-            'WriteCapacityUnits': write_capacity
-        }
-    )
-    print(f"Table MySampleTable is being created with {read_capacity} ReadCapacityUnits and {write_capacity} WriteCapacityUnits.")
-    table.wait_until_exists()  # Wait until the table is fully created
-except Exception as e:
-    print(f"Error creating table: {e}")
+    # Create DynamoDB table with calculated capacity
+    try:
+        table = dynamodb.create_table(
+            TableName='MySampleTable',
+            KeySchema=[
+                {'AttributeName': 'username', 'KeyType': 'HASH'},  # Partition key
+                {'AttributeName': 'last_name', 'KeyType': 'RANGE'}  # Sort key
+            ],
+            AttributeDefinitions=[
+                {'AttributeName': 'username', 'AttributeType': 'S'},  # String type
+                {'AttributeName': 'last_name', 'AttributeType': 'S'}
+            ],
+            ProvisionedThroughput={
+                'ReadCapacityUnits': read_capacity,
+                'WriteCapacityUnits': write_capacity
+            }
+        )
+        print(f"Table MySampleTable is being created with {read_capacity} ReadCapacityUnits and {write_capacity} WriteCapacityUnits.")
+        table.wait_until_exists()  # Wait until the table is fully created
+    except Exception as e:
+        print(f"Error creating table: {e}")
 
-# Insert item into table
-try:
-    table.put_item(Item={
-        'username': 'janedoe',
-        'last_name': 'Doe',
-        'age': 29,
-        'email': 'janedoe@example.com'
-    })
-    print("Item inserted.")
-except Exception as e:
-    print(f"Error inserting item: {e}")
+    # Insert item into table
+    try:
+        table.put_item(Item={
+            'username': 'janedoe',
+            'last_name': 'Doe',
+            'age': 29,
+            'email': 'janedoe@example.com'
+        })
+        print("Item inserted.")
+    except Exception as e:
+        print(f"Error inserting item: {e}")
 
-# Query table for the item
-try:
-    item = table.get_item(Key={
-        'username': 'janedoe',
-        'last_name': 'Doe'
-    }).get('Item')
-    print("Query response:", item)
-except Exception as e:
-    print(f"Error querying item: {e}")
+    # Query table for the item
+    try:
+        item = table.get_item(Key={
+            'username': 'janedoe',
+            'last_name': 'Doe'
+        }).get('Item')
+        print("Query response:", item)
+    except Exception as e:
+        print(f"Error querying item: {e}")

@@ -1,0 +1,44 @@
+groups:
+  - name: ticket-triage
+    rules:
+      - alert: TriageDown
+        expr: absent(up{job="ticket-triage"} == 1)
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: No ticket-triage pod is being scraped successfully
+
+      - alert: TriageHighErrorRate
+        expr: |
+          sum(rate(triage_http_requests_total{path="/triage",status=~"5.."}[5m]))
+            / sum(rate(triage_http_requests_total{path="/triage"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: More than 5% of triage requests are failing
+
+      - alert: TriageSlowRequests
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(triage_http_request_duration_seconds_bucket{path="/triage"}[5m]))
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 95th percentile triage latency is above 500 ms
+
+      # Falling confidence is an early hint that tickets no longer look like
+      # the training data; it does not measure accuracy. With the sample data,
+      # unseen tickets average about 0.48 and off-topic text about 0.35.
+      - alert: TriageLowConfidence
+        expr: |
+          sum(rate(triage_prediction_confidence_sum[30m]))
+            / sum(rate(triage_prediction_confidence_count[30m])) < 0.40
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Average prediction confidence is low

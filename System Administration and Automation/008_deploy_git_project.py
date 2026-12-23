@@ -2,18 +2,19 @@
 
 import subprocess
 import os
+import sys
 
 def run_command(command, working_directory=None):
     """
-    Executes a shell command and prints its output.
+    Executes a command given as a list of arguments and prints its output.
     Exits the script if the command fails.
     """
     try:
-        result = subprocess.run(command, shell=True, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=working_directory)
+        result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=working_directory)
         print(result.stdout)
     except subprocess.CalledProcessError as e:
         print(f"Error: {e.stderr}")
-        exit(1)
+        sys.exit(1)
 
 def git_clone(repo_url, clone_path):
     """
@@ -25,7 +26,7 @@ def git_clone(repo_url, clone_path):
         print(f"Created directory: {clone_path}")
     else:
         print(f"Directory already exists: {clone_path}")
-    run_command(f"git clone {repo_url} .", clone_path)
+    run_command(["git", "clone", repo_url, "."], clone_path)
 
 def install_dependencies(working_directory):
     """
@@ -33,7 +34,7 @@ def install_dependencies(working_directory):
     """
     requirements_file = os.path.join(working_directory, "requirements.txt")
     if os.path.exists(requirements_file):
-        run_command("pip install -r requirements.txt", working_directory)
+        run_command([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"], working_directory)
     else:
         print(f"No requirements.txt found in {working_directory}. Skipping dependency installation.")
 
@@ -43,7 +44,7 @@ def deploy_application(working_directory):
     """
     print(f"Deploying application in {working_directory}")
     # Example: Run an application-specific script or command
-    run_command("python app.py", working_directory)
+    run_command([sys.executable, "app.py"], working_directory)
 
 if __name__ == "__main__":
     # Configuration

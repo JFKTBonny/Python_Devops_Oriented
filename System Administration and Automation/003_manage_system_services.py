@@ -4,42 +4,42 @@ import subprocess
 
 def run_command(command):
     """
-    Executes a shell command and returns the output.
+    Executes a command given as a list of arguments and returns the output.
     Handles exceptions and returns stderr if an error occurs.
     """
     try:
-        result = subprocess.run(command, shell=True, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         return result.stdout
     except subprocess.CalledProcessError as e:
-        return e.stderr
+        return e.stdout + e.stderr  # systemctl status reports stopped services on stdout
 
 def start_service(service_name):
     """
     Starts a system service.
     """
     print(f"Starting {service_name}...")
-    return run_command(f"sudo systemctl start {service_name}")
+    return run_command(["sudo", "systemctl", "start", service_name])
 
 def stop_service(service_name):
     """
     Stops a system service.
     """
     print(f"Stopping {service_name}...")
-    return run_command(f"sudo systemctl stop {service_name}")
+    return run_command(["sudo", "systemctl", "stop", service_name])
 
 def restart_service(service_name):
     """
     Restarts a system service.
     """
     print(f"Restarting {service_name}...")
-    return run_command(f"sudo systemctl restart {service_name}")
+    return run_command(["sudo", "systemctl", "restart", service_name])
 
 def status_service(service_name):
     """
     Checks the status of a system service.
     """
     print(f"Checking status of {service_name}...")
-    return run_command(f"sudo systemctl status {service_name}")
+    return run_command(["sudo", "systemctl", "status", service_name])
 
 # Example usage
 if __name__ == "__main__":

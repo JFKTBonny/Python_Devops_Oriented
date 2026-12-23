@@ -2,17 +2,15 @@
 
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import BatchExportSpanProcessor
-from opentelemetry.exporter.jaeger.thrift import JaegerExporter
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 
-# Configure Jaeger exporter
-jaeger_exporter = JaegerExporter(
-    agent_host_name="localhost",  # Hostname of the Jaeger agent
-    agent_port=6831,             # Port of the Jaeger agent
-)
+# Jaeger accepts OpenTelemetry's own protocol (OTLP) on port 4318; the separate
+# Jaeger exporter was removed from OpenTelemetry
+jaeger_exporter = OTLPSpanExporter(endpoint="http://localhost:4318/v1/traces")
 
 # Create a batch span processor and configure it with the Jaeger exporter
-span_processor = BatchExportSpanProcessor(jaeger_exporter)
+span_processor = BatchSpanProcessor(jaeger_exporter)
 
 # Create a tracer provider and register the batch span processor
 tracer_provider = TracerProvider()

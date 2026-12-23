@@ -1,7 +1,7 @@
 # Script: 002_dockerfile_python_app.Dockerfile
 
 # Use an official Python runtime as a base image
-FROM python:3.9
+FROM python:3.12
 
 # Set the working directory in the container
 WORKDIR /app
@@ -25,7 +25,7 @@ EXPOSE 80
 CMD ["python", "app.py"]
 
 # This Dockerfile is structured to build and run a Python application.
-# - Base image: `python:3.9`.
+# - Base image: `python:3.12`.
 # - Packages are installed from `requirements.txt`.
 # - Application code is copied and made available at `/app`.
 # - The application listens on port 80 and runs `app.py`.

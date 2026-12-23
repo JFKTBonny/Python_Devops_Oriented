@@ -1,5 +1,7 @@
 # Script: 020_deploy_to_server.py
 
+import os
+
 import paramiko
 
 def deploy_to_server():
@@ -13,8 +15,9 @@ def deploy_to_server():
     try:
         # Connect to remote server via SSH
         ssh_client = paramiko.SSHClient()
-        ssh_client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-        ssh_client.connect(hostname='example.com', username='user', password='password')
+        # Trust only hosts in ~/.ssh/known_hosts; unknown hosts are rejected
+        ssh_client.load_system_host_keys()
+        ssh_client.connect(hostname='example.com', username='user', key_filename=os.getenv('SSH_KEY_PATH'))
 
         # Upload application artifacts to remote server
         ftp_client = ssh_client.open_sftp()

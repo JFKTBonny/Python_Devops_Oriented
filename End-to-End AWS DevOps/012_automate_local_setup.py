@@ -23,7 +23,7 @@ def start_docker_compose():
     """
     print("Starting Docker Compose...")
     try:
-        subprocess.run(["docker-compose", "up", "--build"], check=True)
+        subprocess.run(["docker", "compose", "up", "--build", "--detach"], check=True)
         print("Docker Compose started successfully.")
     except subprocess.CalledProcessError as e:
         print(f"Error starting Docker Compose: {e}")
@@ -36,8 +36,8 @@ def initialize_services():
     print("Initializing local services...")
     try:
         # Run database migrations for website-backend and blog-backend services
-        subprocess.run(["docker-compose", "exec", "website-backend", "python", "manage.py", "migrate"], check=True)
-        subprocess.run(["docker-compose", "exec", "blog-backend", "python", "manage.py", "migrate"], check=True)
+        subprocess.run(["docker", "compose", "exec", "website-backend", "python", "manage.py", "migrate"], check=True)
+        subprocess.run(["docker", "compose", "exec", "blog-backend", "python", "manage.py", "migrate"], check=True)
         print("Services initialized successfully.")
     except subprocess.CalledProcessError as e:
         print(f"Error initializing services: {e}")

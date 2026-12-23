@@ -1,28 +1,27 @@
 # Script: 008_kfp_ml_pipeline.py
 
-import kfp
-from kfp import dsl
+from kfp import compiler, dsl
 
 # Define the preprocessing operation
+@dsl.container_component
 def preprocess_op():
     """
-    Define the preprocessing step using a container operation.
+    Define the preprocessing step using a container component.
     Replace <your-docker-username> with your actual Docker Hub username.
     """
-    return dsl.ContainerOp(
-        name='Preprocess Data',
+    return dsl.ContainerSpec(
         image='<your-docker-username>/ml-pipeline-example:latest',  # Update with your Docker image
         command=['python', 'preprocess.py']  # Command to execute preprocessing script
     )
 
 # Define the training operation
+@dsl.container_component
 def train_op():
     """
-    Define the training step using a container operation.
+    Define the training step using a container component.
     Replace <your-docker-username> with your actual Docker Hub username.
     """
-    return dsl.ContainerOp(
-        name='Train Model',
+    return dsl.ContainerSpec(
         image='<your-docker-username>/ml-pipeline-example:latest',  # Update with your Docker image
         command=['python', 'train.py']  # Command to execute training script
     )
@@ -40,5 +39,5 @@ def example_pipeline():
     train_task = train_op()  # Training step
     train_task.after(preprocess_task)  # Ensure training happens after preprocessing
 
-# To compile this pipeline, use:
-# kfp.compiler.Compiler().compile(example_pipeline, 'example_pipeline.zip')
+if __name__ == "__main__":
+    compiler.Compiler().compile(example_pipeline, 'example_pipeline.yaml')

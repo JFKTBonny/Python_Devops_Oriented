@@ -17,10 +17,10 @@ def modify_user(username, shell=None, home_dir=None):
     command.append(username)
     
     try:
-        subprocess.run(command, check=True)
+        subprocess.run(command, check=True, stderr=subprocess.PIPE, text=True)
         print(f"User '{username}' modified successfully.")
     except subprocess.CalledProcessError as e:
-        print(f"Failed to modify user '{username}': {e.stderr.decode().strip()}")
+        print(f"Failed to modify user '{username}': {e.stderr.strip()}")
     except PermissionError:
         print("Permission denied. Run this script with elevated privileges.")
     except Exception as e:

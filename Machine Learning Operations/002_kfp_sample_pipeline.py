@@ -1,26 +1,25 @@
 # Script: 002_kfp_sample_pipeline.py
 
 # Import Kubeflow Pipelines SDK
-import kfp
-from kfp import dsl
+from kfp import compiler, dsl
 
 # Define the preprocessing step
+@dsl.container_component
 def preprocess_op():
-    return dsl.ContainerOp(
-        name='Preprocess Data',
+    return dsl.ContainerSpec(
         image='your-preprocessing-image',  # Replace with your container image for preprocessing
-        arguments=[  # Add arguments specific to your preprocessing logic
+        args=[  # Add arguments specific to your preprocessing logic
             '--input', 'data/input/path',
             '--output', 'data/output/path'
         ]
     )
 
 # Define the training step
+@dsl.container_component
 def train_op():
-    return dsl.ContainerOp(
-        name='Train Model',
+    return dsl.ContainerSpec(
         image='your-training-image',  # Replace with your container image for training
-        arguments=[  # Add arguments specific to your training logic
+        args=[  # Add arguments specific to your training logic
             '--train-data', 'data/output/path',
             '--model-dir', 'model/output/path'
         ]
@@ -40,7 +39,7 @@ def sample_pipeline():
     train_task.after(preprocess_task)  # Ensure training happens after preprocessing
 
 # This code can be compiled and run in a Kubeflow Pipelines environment
-# Compile the pipeline to a .zip file
+# Compile the pipeline to a .yaml file
 if __name__ == "__main__":
-    kfp.compiler.Compiler().compile(sample_pipeline, 'sample_pipeline.zip')
-    print("Pipeline has been compiled to 'sample_pipeline.zip'")
+    compiler.Compiler().compile(sample_pipeline, 'sample_pipeline.yaml')
+    print("Pipeline has been compiled to 'sample_pipeline.yaml'")

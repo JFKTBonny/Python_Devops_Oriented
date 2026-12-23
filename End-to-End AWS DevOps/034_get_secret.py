@@ -7,7 +7,7 @@ def get_secret(secret_name):
     try:
         response = client.get_secret_value(SecretId=secret_name)
         secret = response['SecretString']
-        print(f"Retrieved secret: {secret}")
+        print(f"Retrieved secret {secret_name}.")  # Never print the value itself
         return secret
     except Exception as e:
         print(f"Error retrieving secret: {e}")

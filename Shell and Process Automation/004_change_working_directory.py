@@ -3,9 +3,10 @@
 
 import os
 
-# Change the current working directory to the specified path
-# Replace '/path/to/directory' with the actual path you want to navigate to
-os.chdir('/path/to/directory')
+if __name__ == "__main__":
+    # Change the current working directory to the specified path
+    # Replace '/path/to/directory' with the actual path you want to navigate to
+    os.chdir('/path/to/directory')
 
-# Print the new current working directory to confirm the change
-print("Current working directory:", os.getcwd())
+    # Print the new current working directory to confirm the change
+    print("Current working directory:", os.getcwd())

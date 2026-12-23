@@ -7,7 +7,7 @@ stages:
 # Job definition for running tests with pytest
 pytest:
   stage: test
-  image: python:3.9  # Use Python 3.9 Docker image
+  image: python:3.12  # Use Python 3.12 Docker image
   before_script:
     - pip install -r requirements.txt  # Install dependencies from requirements.txt
   script:

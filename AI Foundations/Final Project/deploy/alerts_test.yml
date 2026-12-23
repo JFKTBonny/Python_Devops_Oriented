@@ -1,0 +1,66 @@
+# Run with: promtool test rules alerts_test.yml
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - name: No alerts when healthy
+    interval: 1m
+    input_series:
+      - series: 'up{job="ticket-triage",instance="a"}'
+        values: '1x60'
+      - series: 'triage_http_requests_total{path="/triage",status="200"}'
+        values: '0+100x60'
+      - series: 'triage_http_request_duration_seconds_bucket{path="/triage",le="0.1"}'
+        values: '0+100x60'
+      - series: 'triage_http_request_duration_seconds_bucket{path="/triage",le="+Inf"}'
+        values: '0+100x60'
+      - series: 'triage_prediction_confidence_sum'
+        values: '0+70x60'
+      - series: 'triage_prediction_confidence_count'
+        values: '0+100x60'
+    alert_rule_test:
+      - {eval_time: 50m, alertname: TriageDown, exp_alerts: []}
+      - {eval_time: 50m, alertname: TriageHighErrorRate, exp_alerts: []}
+      - {eval_time: 50m, alertname: TriageSlowRequests, exp_alerts: []}
+      - {eval_time: 50m, alertname: TriageLowConfidence, exp_alerts: []}
+
+  - name: Every alert fires when unhealthy
+    interval: 1m
+    input_series:
+      - series: 'up{job="ticket-triage",instance="a"}'
+        values: '0x60'
+      - series: 'triage_http_requests_total{path="/triage",status="200"}'
+        values: '0+80x60'
+      - series: 'triage_http_requests_total{path="/triage",status="500"}'
+        values: '0+20x60'
+      - series: 'triage_http_request_duration_seconds_bucket{path="/triage",le="0.5"}'
+        values: '0+10x60'
+      - series: 'triage_http_request_duration_seconds_bucket{path="/triage",le="2.5"}'
+        values: '0+100x60'
+      - series: 'triage_http_request_duration_seconds_bucket{path="/triage",le="+Inf"}'
+        values: '0+100x60'
+      - series: 'triage_prediction_confidence_sum'
+        values: '0+38x60'
+      - series: 'triage_prediction_confidence_count'
+        values: '0+100x60'
+    alert_rule_test:
+      - eval_time: 50m
+        alertname: TriageDown
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: No ticket-triage pod is being scraped successfully}
+      - eval_time: 50m
+        alertname: TriageHighErrorRate
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: More than 5% of triage requests are failing}
+      - eval_time: 50m
+        alertname: TriageSlowRequests
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: 95th percentile triage latency is above 500 ms}
+      - eval_time: 50m
+        alertname: TriageLowConfidence
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: Average prediction confidence is low}

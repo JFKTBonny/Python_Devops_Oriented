@@ -1,17 +1,14 @@
 # Script: 006_update_mysql_config.py
 
-import os
+import shutil
 
 def backup_file(file_path):
     """
     Creates a backup of the given file by appending '.bak' to its name.
     """
-    try:
-        backup_path = file_path + '.bak'
-        os.system(f'cp {file_path} {backup_path}')
-        print(f"Backup created: {backup_path}")
-    except Exception as e:
-        print(f"Failed to create backup for {file_path}: {e}")
+    backup_path = file_path + '.bak'
+    shutil.copy2(file_path, backup_path)  # Raises on failure, which stops the update
+    print(f"Backup created: {backup_path}")
 
 def update_mysql_config(file_path, new_settings):
     """
@@ -54,6 +51,5 @@ if __name__ == "__main__":
     new_settings = {
         'innodb_buffer_pool_size': '1G',  # Adjust as per your server's requirements
         'max_connections': '500',
-        'query_cache_size': '64M',
     }
     update_mysql_config(mysql_config_file, new_settings)

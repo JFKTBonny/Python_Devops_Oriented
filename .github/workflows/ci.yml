@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check that every Python file parses
+        run: python -m compileall -q .
+      - name: Check for undefined names and similar errors
+        run: |
+          pip install ruff
+          ruff check --select E9,F63,F7,F82 .
+      - name: Check that every YAML file parses
+        run: |
+          pip install pyyaml
+          git ls-files -z '*.yml' '*.yaml' | xargs -0 python -c '
+          import sys, yaml
+          for path in sys.argv[1:]:
+              list(yaml.safe_load_all(open(path)))
+          '
+      - name: Check that every shell script parses
+        run: git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AI Foundations/Final Project
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r ../requirements-dev.txt
+      - run: python train_model.py
+      - run: python -m pytest
+
+  deploy:
+    needs: [syntax, test]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AI Foundations/Final Project
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test Prometheus configuration and alerts
+        run: |
+          docker run --rm -v "$PWD/deploy:/work:ro" -w /work --entrypoint promtool \
+            prom/prometheus:v3.17.0 check config prometheus.yml
+          docker run --rm -v "$PWD/deploy:/work:ro" -w /work --entrypoint promtool \
+            prom/prometheus:v3.17.0 test rules alerts_test.yml
+      - name: Build image
+        run: docker build -f Dockerfile -t ticket-triage:local ..
+      - name: Create a temporary Kubernetes cluster
+        uses: helm/kind-action@v1.15.2
+        with:
+          cluster_name: ci
+      - name: Deploy
+        run: |
+          kind load docker-image ticket-triage:local --name ci
+          kubectl apply -k deploy
+      - name: Smoke test
+        run: ./deploy/smoke_test.sh
+      - name: Show cluster state on failure
+        if: failure()
+        run: |
+          kubectl -n ticket-triage get pods -o wide
+          kubectl -n ticket-triage describe pods
+          kubectl -n ticket-triage logs -l app=ticket-triage --tail=50

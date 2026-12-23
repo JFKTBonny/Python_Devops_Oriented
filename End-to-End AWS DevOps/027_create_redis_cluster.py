@@ -8,7 +8,7 @@ def create_redis_cluster(cluster_id):
         response = elasticache_client.create_cache_cluster(
             CacheClusterId=cluster_id,
             Engine='redis',
-            CacheNodeType='cache.t2.micro',
+            CacheNodeType='cache.t4g.micro',
             NumCacheNodes=1,  # Single-node cluster
             SecurityGroupIds=['your-security-group-id']
         )

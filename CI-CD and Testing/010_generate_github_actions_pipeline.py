@@ -13,10 +13,10 @@ build:
   
   steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7
       
     - name: Set up Python
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v7
       with:
         python-version: '3.x'
 
@@ -36,10 +36,10 @@ test:
   
   steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7
       
     - name: Set up Python
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v7
       with:
         python-version: '3.x'
 

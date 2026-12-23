@@ -1,4 +1,4 @@
-# Script: 001_aws_instance_setup.py
+# Script: 001_aws_instance_setup.tf
 
 # Define the AWS provider and specify the region to use
 provider "aws" {

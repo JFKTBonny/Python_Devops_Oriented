@@ -1,6 +1,7 @@
 # Script: 005_update_bashrc.py
 
 import os
+import shutil
 
 def append_to_bashrc(line):
     """
@@ -16,7 +17,7 @@ def append_to_bashrc(line):
             raise FileNotFoundError(f"{bashrc_path} does not exist. Cannot append line.")
         
         # Create a backup of the .bashrc file
-        os.system(f'cp {bashrc_path} {backup_path}')
+        shutil.copy2(bashrc_path, backup_path)
         print(f"Backup of .bashrc created at {backup_path}")
         
         # Check if the line already exists in the file

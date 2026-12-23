@@ -8,10 +8,10 @@ def delete_user(username):
     :param username: The name of the user to delete.
     """
     try:
-        subprocess.run(['sudo', 'userdel', '-r', username], check=True)
+        subprocess.run(['sudo', 'userdel', '-r', username], check=True, stderr=subprocess.PIPE, text=True)
         print(f"User '{username}' deleted successfully.")
     except subprocess.CalledProcessError as e:
-        print(f"Failed to delete user '{username}': {e.stderr.decode().strip()}")
+        print(f"Failed to delete user '{username}': {e.stderr.strip()}")
     except PermissionError:
         print("Permission denied. Run this script with elevated privileges.")
     except Exception as e:

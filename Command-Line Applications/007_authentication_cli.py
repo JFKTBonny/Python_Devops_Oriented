@@ -1,6 +1,7 @@
 # Script: 007_authentication_cli.py
 
 import argparse
+from getpass import getpass
 
 def main():
     """
@@ -13,13 +14,15 @@ def main():
     # Create an argument group for authentication
     auth_group = parser.add_argument_group('Authentication', 'User authentication details')
     auth_group.add_argument('--user', help='Username')
-    auth_group.add_argument('--password', help='Password')
 
     # Parse the arguments
     args = parser.parse_args()
 
+    # Prompt for the password: arguments are visible in shell history and process lists
+    password = getpass('Password: ') if args.user else None
+
     # Validate authentication inputs
-    if args.user and args.password:
+    if args.user and password:
         print(f"Authenticating user: {args.user}")
         # TODO: Add logic for authentication
     else:

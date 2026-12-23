@@ -11,7 +11,7 @@ jobs:
     
     steps:
       # Step to check out the code repository
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       # Step to run the compliance check script
       - name: Run Compliance Check Script

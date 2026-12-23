@@ -43,8 +43,9 @@ def create_jira_issue():
     
     return new_issue
 
-# Usage: Create a Jira issue and manage its properties
-new_issue = create_jira_issue()
+if __name__ == "__main__":
+    # Usage: Create a Jira issue and manage its properties
+    new_issue = create_jira_issue()
 
-# Print the created issue key (for confirmation)
-print(f"Issue {new_issue.key} created and updated successfully.")
+    # Print the created issue key (for confirmation)
+    print(f"Issue {new_issue.key} created and updated successfully.")

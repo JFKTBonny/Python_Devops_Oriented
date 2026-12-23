@@ -36,5 +36,6 @@ def send_email(subject, content, to_email):
     except Exception as e:
         print(f"Failed to send email: {e}")
 
-# Example usage
-send_email("Reminder", "Don't forget our meeting tomorrow!", "recipient@example.com")
+if __name__ == "__main__":
+    # Example usage
+    send_email("Reminder", "Don't forget our meeting tomorrow!", "recipient@example.com")

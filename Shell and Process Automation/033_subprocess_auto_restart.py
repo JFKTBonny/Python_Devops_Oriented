@@ -3,17 +3,18 @@
 
 import subprocess
 
-while True:
-    # Start the subprocess
-    print("Starting the process...")
-    process = subprocess.Popen(['python', 'your_script.py'])
+if __name__ == "__main__":
+    while True:
+        # Start the subprocess
+        print("Starting the process...")
+        process = subprocess.Popen(['python', 'your_script.py'])
 
-    # Wait for the process to terminate
-    process.wait()
+        # Wait for the process to terminate
+        process.wait()
 
-    # Check the process return code
-    if process.returncode != 0:
-        print("Process terminated unexpectedly. Restarting...")
-    else:
-        print("Process ended normally. Exiting loop.")
-        break  # Exit the loop if the process ends successfully
+        # Check the process return code
+        if process.returncode != 0:
+            print("Process terminated unexpectedly. Restarting...")
+        else:
+            print("Process ended normally. Exiting loop.")
+            break  # Exit the loop if the process ends successfully

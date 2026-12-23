@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: ticket-triage
+    dns_sd_configs:
+      - names:
+          - ticket-triage-pods.ticket-triage.svc.cluster.local
+        type: A
+        port: 8000
+        refresh_interval: 10s

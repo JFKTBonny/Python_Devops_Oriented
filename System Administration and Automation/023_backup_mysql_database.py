@@ -1,5 +1,6 @@
 # Script: 023_backup_mysql_database.py
 
+import os
 import subprocess
 
 def backup_mysql_db(db_name, db_user, db_password, backup_path):
@@ -10,9 +11,14 @@ def backup_mysql_db(db_name, db_user, db_password, backup_path):
     :param db_password: Password for the MySQL database.
     :param backup_path: Path to save the backup file.
     """
-    dump_command = f"mysqldump -u {db_user} -p{db_password} {db_name} > {backup_path}"
+    # The environment keeps the password out of the process list
+    env = {**os.environ, "MYSQL_PWD": db_password}
     try:
-        subprocess.run(dump_command, shell=True, check=True)
+        with open(backup_path, "w") as backup_file:
+            subprocess.run(
+                ["mysqldump", "-u", db_user, db_name],
+                env=env, stdout=backup_file, stderr=subprocess.PIPE, text=True, check=True
+            )
         print(f"Database '{db_name}' backed up successfully to {backup_path}")
     except subprocess.CalledProcessError as e:
         print(f"Error backing up database: {e.stderr}")
@@ -25,7 +31,7 @@ if __name__ == "__main__":
     # Example usage
     db_name = 'my_database'  # Replace with your database name
     db_user = 'username'  # Replace with your database username
-    db_password = 'password'  # Replace with your database password
+    db_password = os.environ['DB_PASSWORD']  # Set this in your environment
     backup_path = '/path/to/backup.sql'  # Replace with your desired backup file path
     
     backup_mysql_db(db_name, db_user, db_password, backup_path)
